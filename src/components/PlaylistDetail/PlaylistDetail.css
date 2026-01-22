@@ -1,0 +1,313 @@
+/**
+ * =============================================================================
+ * PLAYLIST DETAIL MODAL STYLES
+ * =============================================================================
+ * 
+ * DESIGN SYSTEM NOTES:
+ * 
+ * MODAL ANIMATION:
+ * - Overlay fade-in with backdrop blur
+ * - Content slide-up animation
+ * - Smooth exit transitions
+ * 
+ * LAYOUT:
+ * - Fixed full-screen overlay
+ * - Centered modal with max-width
+ * - Scrollable content area
+ * 
+ * HEADER GRADIENT:
+ * - Uses mood-specific gradient
+ * - Large cover artwork with shadow
+ * - Responsive layout (flex → stack on mobile)
+ */
+
+.playlist-detail-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  animation: overlay-fade-in 0.3s ease;
+}
+
+@keyframes overlay-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.playlist-detail {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  max-height: 90vh;
+  background: linear-gradient(
+    180deg,
+    rgba(26, 26, 46, 0.98),
+    rgba(15, 15, 26, 0.98)
+  );
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+  animation: modal-slide-up 0.4s ease;
+}
+
+@keyframes modal-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============ CLOSE BUTTON ============ */
+
+.playlist-detail__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 10;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  color: #ffffff;
+  background: rgba(0, 0, 0, 0.5);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.playlist-detail__close:hover {
+  background: rgba(0, 0, 0, 0.7);
+  transform: scale(1.1);
+}
+
+/* ============ HEADER SECTION ============ */
+
+.playlist-detail__header {
+  display: flex;
+  gap: 32px;
+  padding: 40px 40px 32px;
+  background: linear-gradient(
+    135deg,
+    var(--gradient-start),
+    var(--gradient-end)
+  );
+}
+
+.playlist-detail__cover {
+  flex-shrink: 0;
+  width: 200px;
+  height: 200px;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+}
+
+.playlist-detail__cover-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.playlist-detail__info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.playlist-detail__mood-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #1a1a2e;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 20px;
+  width: fit-content;
+  margin-bottom: 12px;
+}
+
+.playlist-detail__title {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 8px;
+  line-height: 1.2;
+}
+
+.playlist-detail__description {
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+.playlist-detail__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 20px;
+}
+
+.playlist-detail__separator {
+  opacity: 0.5;
+}
+
+.playlist-detail__actions {
+  display: flex;
+  gap: 12px;
+}
+
+.playlist-detail__play-btn {
+  padding: 12px 28px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1a1a2e;
+  background: #ffffff;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.playlist-detail__play-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.playlist-detail__favorite-btn {
+  padding: 12px 24px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.2);
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.playlist-detail__favorite-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.playlist-detail__favorite-btn--active {
+  background: rgba(236, 72, 153, 0.3);
+  border-color: rgba(236, 72, 153, 0.6);
+}
+
+/* ============ TRACKS SECTION ============ */
+
+.playlist-detail__tracks {
+  padding: 24px 40px 40px;
+  max-height: calc(90vh - 340px);
+  overflow-y: auto;
+}
+
+.playlist-detail__tracks-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 16px;
+}
+
+.playlist-detail__tracks-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Custom scrollbar */
+.playlist-detail__tracks::-webkit-scrollbar {
+  width: 8px;
+}
+
+.playlist-detail__tracks::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+}
+
+.playlist-detail__tracks::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+}
+
+.playlist-detail__tracks::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* ============ RESPONSIVE ============ */
+
+@media (max-width: 768px) {
+  .playlist-detail-overlay {
+    padding: 16px;
+  }
+
+  .playlist-detail__header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 32px 24px 24px;
+  }
+
+  .playlist-detail__cover {
+    width: 160px;
+    height: 160px;
+  }
+
+  .playlist-detail__title {
+    font-size: 1.5rem;
+  }
+
+  .playlist-detail__meta {
+    justify-content: center;
+  }
+
+  .playlist-detail__actions {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .playlist-detail__tracks {
+    padding: 20px 24px 32px;
+    max-height: calc(90vh - 420px);
+  }
+}
+
+@media (max-width: 480px) {
+  .playlist-detail__cover {
+    width: 140px;
+    height: 140px;
+  }
+
+  .playlist-detail__play-btn,
+  .playlist-detail__favorite-btn {
+    padding: 10px 20px;
+    font-size: 0.875rem;
+  }
+}

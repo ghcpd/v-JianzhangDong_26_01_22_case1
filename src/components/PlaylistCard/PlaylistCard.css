@@ -1,0 +1,288 @@
+/**
+ * =============================================================================
+ * PLAYLIST CARD STYLES
+ * =============================================================================
+ * 
+ * DESIGN SYSTEM NOTES:
+ * 
+ * CARD LAYOUT:
+ * - Vertical card with image top, content bottom
+ * - 16:9 aspect ratio for image area
+ * - Flexible content area with truncation
+ * 
+ * ANIMATION & TRANSITIONS:
+ * - Image zoom on hover (scale 1.1)
+ * - Card lift effect (translateY + shadow)
+ * - Play button fade-in overlay
+ * - Smooth 0.3s transitions throughout
+ * 
+ * GRADIENT OVERLAYS:
+ * - Bottom gradient for text contrast on images
+ * - Mood-colored accent strip on hover
+ * 
+ * SPACING:
+ * - 16px internal padding
+ * - 12px gaps between meta elements
+ */
+
+.playlist-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  
+  /* Subtle border for definition */
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.playlist-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+.playlist-card:focus {
+  outline: none;
+  box-shadow: 
+    0 0 0 3px var(--primary-color),
+    0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Featured card gets extra styling */
+.playlist-card--featured {
+  border: 2px solid var(--primary-color);
+}
+
+/* ============ IMAGE SECTION ============ */
+
+.playlist-card__image-wrapper {
+  position: relative;
+  width: 100%;
+  padding-top: 60%; /* 5:3 aspect ratio */
+  overflow: hidden;
+}
+
+.playlist-card__image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.playlist-card:hover .playlist-card__image {
+  transform: scale(1.1);
+}
+
+/* Gradient overlay for text readability */
+.playlist-card__overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 60%;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.8),
+    transparent
+  );
+  pointer-events: none;
+}
+
+/* Featured badge */
+.playlist-card__badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 6px 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #1a1a2e;
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  border-radius: 20px;
+  z-index: 2;
+}
+
+/* Play overlay (visible on hover) */
+.playlist-card__play-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(
+    135deg,
+    rgba(var(--gradient-start), 0.6),
+    rgba(var(--gradient-end), 0.6)
+  );
+  background: rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 1;
+}
+
+.playlist-card:hover .playlist-card__play-overlay {
+  opacity: 1;
+}
+
+.playlist-card__play-icon {
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+  border-radius: 50%;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  transform: scale(0.9);
+  transition: transform 0.3s ease;
+}
+
+.playlist-card:hover .playlist-card__play-icon {
+  transform: scale(1);
+}
+
+/* Mood tag */
+.playlist-card__mood-tag {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  padding: 6px 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+  border-radius: 20px;
+  z-index: 2;
+}
+
+/* ============ CONTENT SECTION ============ */
+
+.playlist-card__content {
+  padding: 20px;
+}
+
+.playlist-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.playlist-card__title {
+  flex: 1;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.3;
+  
+  /* Truncate long titles */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.playlist-card__favorite {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.playlist-card__favorite:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.1);
+}
+
+.playlist-card__favorite--active {
+  animation: heart-pop 0.4s ease;
+}
+
+@keyframes heart-pop {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.3);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.playlist-card__description {
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1.5;
+  margin-bottom: 16px;
+  
+  /* Truncate to 2 lines */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.playlist-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.playlist-card__tracks,
+.playlist-card__duration {
+  font-size: 0.8125rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* Popularity bar */
+.playlist-card__popularity {
+  height: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.playlist-card__popularity-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gradient-start), var(--gradient-end));
+  border-radius: 2px;
+  transition: width 0.5s ease;
+}
+
+/* ============ RESPONSIVE ============ */
+
+@media (max-width: 640px) {
+  .playlist-card__content {
+    padding: 16px;
+  }
+
+  .playlist-card__title {
+    font-size: 1rem;
+  }
+
+  .playlist-card__description {
+    -webkit-line-clamp: 1;
+  }
+}
