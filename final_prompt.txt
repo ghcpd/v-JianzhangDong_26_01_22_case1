@@ -1,0 +1,41 @@
+You are a senior frontend engineer. Please generate a complete UI Case sample according to the following requirements:
+
+1. Real-world Use Case: Music Discovery & Mood-based Playlist Explorer
+A user can explore music playlists based on mood or activity, preview tracks, save favorites, and visually discover new music through a vibrant, immersive interface.
+
+2. Functional Requirements: Implement the following 5 features:
+   (1) Browse Mood-based Playlists
+       Users can explore playlists categorized by mood or activity (Relax, Focus, Workout, Party, etc.), each represented with distinct colors and artwork.
+   (2) Playlist Detail View
+       Users can open a playlist to view track list, playlist description, and total duration, with prominent visual theming per playlist.
+   (3) Track Preview & Favorites
+       Users can preview short clips of tracks and mark tracks or playlists as favorites.
+   (4) Search & Filters
+       Users can search playlists or tracks by keyword and filter by mood, tempo, or popularity.
+   (5) Discovery Highlights
+       Show curated recommendations, trending moods, and visually featured playlists on the home screen.
+
+3. Technical Requirements:
+   - Programming language: React.js (with TypeScript)
+   - Page style: Bold, colorful, and media-rich web application interface
+   - Layout should be visually dynamic, using large cards, cover images, gradients, and smooth transitions.
+   - Overall color tone should be vibrant and expressive, with strong accent colors and gradient backgrounds to reflect different moods.
+   - UI should be responsive and optimized for both exploration and immersion.
+   - Include comments or documentation explaining color systems, typography scale, spacing rhythm, card layout, and animation or transition choices.
+
+4. Startup Script:
+   - Generate a `start.bat` file that can start the project on Windows with a single click or command and automatically open the default browser to view the page.
+   - Ensure the startup process is simple, with no hidden dependencies or complex configuration.
+
+5. Documentation:
+   - Generate a `README.md` file containing:
+     - Project overview and real-world use case.
+     - List of features and explanation of how each feature is implemented.
+     - Instructions on how to run `start.bat` to view the UI.
+     - Any dependency installation or environment requirements (if applicable).
+   - Documentation should be clear and easy to follow so anyone can replicate the setup.
+
+6. Additional Requirements:
+   - Code should be clean, with intuitive naming and complete comments.
+   - UI output and test logs should be self-explanatory.
+   - Use a clear project structure.
