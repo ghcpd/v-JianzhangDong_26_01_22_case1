@@ -1,0 +1,360 @@
+/**
+ * =============================================================================
+ * FEATURED SECTION STYLES
+ * =============================================================================
+ * 
+ * DESIGN SYSTEM NOTES:
+ * 
+ * HERO CARD:
+ * - Large gradient background
+ * - Split layout: content left, artwork right
+ * - Animated decorative circles for dynamism
+ * - Responsive stacking on mobile
+ * 
+ * TRENDING MOODS:
+ * - Horizontal pill layout
+ * - Gradient backgrounds matching mood themes
+ * - Hover scale effect
+ * 
+ * CAROUSEL:
+ * - Horizontal scroll with snap points
+ * - Card overlay gradient for text readability
+ * - Consistent card sizing
+ */
+
+.featured-section {
+  margin-bottom: 48px;
+}
+
+/* ============ HERO PLAYLIST ============ */
+
+.featured-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  padding: 48px;
+  background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+  border-radius: 24px;
+  overflow: hidden;
+  cursor: pointer;
+  margin-bottom: 32px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.featured-hero:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+}
+
+/* Decorative animated circles */
+.featured-hero__decoration {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.featured-hero__circle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.featured-hero__circle--1 {
+  width: 300px;
+  height: 300px;
+  top: -100px;
+  right: -50px;
+  animation: float 8s ease-in-out infinite;
+}
+
+.featured-hero__circle--2 {
+  width: 200px;
+  height: 200px;
+  bottom: -80px;
+  left: 20%;
+  animation: float 6s ease-in-out infinite reverse;
+}
+
+.featured-hero__circle--3 {
+  width: 150px;
+  height: 150px;
+  top: 50%;
+  right: 30%;
+  animation: float 10s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(20px, -20px);
+  }
+}
+
+.featured-hero__content {
+  flex: 1;
+  position: relative;
+  z-index: 1;
+}
+
+.featured-hero__badge {
+  display: inline-block;
+  padding: 8px 16px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--gradient-end);
+  background: #ffffff;
+  border-radius: 20px;
+  margin-bottom: 16px;
+}
+
+.featured-hero__title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+
+.featured-hero__description {
+  font-size: 1.125rem;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.6;
+  margin-bottom: 16px;
+  max-width: 500px;
+}
+
+.featured-hero__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.9375rem;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 24px;
+}
+
+.featured-hero__cta {
+  padding: 14px 32px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--gradient-end);
+  background: #ffffff;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.featured-hero__cta:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.featured-hero__artwork {
+  flex-shrink: 0;
+  width: 250px;
+  height: 250px;
+  position: relative;
+  z-index: 1;
+}
+
+.featured-hero__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 16px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* ============ TRENDING MOODS ============ */
+
+.featured-trending {
+  margin-bottom: 32px;
+}
+
+.featured-trending__title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 16px;
+}
+
+.featured-trending__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.featured-trending__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.featured-trending__item:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.featured-trending__emoji {
+  font-size: 1.25rem;
+}
+
+/* ============ FEATURED CAROUSEL ============ */
+
+.featured-carousel__title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 16px;
+}
+
+.featured-carousel__list {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  padding-bottom: 16px;
+  scroll-snap-type: x mandatory;
+  
+  /* Hide scrollbar but keep functionality */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.featured-carousel__list::-webkit-scrollbar {
+  display: none;
+}
+
+.featured-carousel__item {
+  position: relative;
+  flex-shrink: 0;
+  width: 200px;
+  height: 240px;
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  scroll-snap-align: start;
+  transition: transform 0.3s ease;
+}
+
+.featured-carousel__item:hover {
+  transform: scale(1.03);
+}
+
+.featured-carousel__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.featured-carousel__overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 70%;
+  background: linear-gradient(
+    to top,
+    var(--gradient-end),
+    transparent
+  );
+}
+
+.featured-carousel__info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 16px;
+  z-index: 1;
+}
+
+.featured-carousel__mood {
+  font-size: 1.5rem;
+}
+
+.featured-carousel__name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 8px 0 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.featured-carousel__tracks {
+  font-size: 0.8125rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* ============ RESPONSIVE ============ */
+
+@media (max-width: 900px) {
+  .featured-hero {
+    flex-direction: column;
+    padding: 32px;
+    text-align: center;
+  }
+
+  .featured-hero__content {
+    order: 2;
+  }
+
+  .featured-hero__artwork {
+    order: 1;
+    width: 180px;
+    height: 180px;
+  }
+
+  .featured-hero__title {
+    font-size: 1.75rem;
+  }
+
+  .featured-hero__description {
+    font-size: 1rem;
+    max-width: none;
+  }
+
+  .featured-hero__meta {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .featured-hero {
+    padding: 24px;
+  }
+
+  .featured-hero__artwork {
+    width: 140px;
+    height: 140px;
+  }
+
+  .featured-hero__title {
+    font-size: 1.5rem;
+  }
+
+  .featured-carousel__item {
+    width: 160px;
+    height: 200px;
+  }
+}

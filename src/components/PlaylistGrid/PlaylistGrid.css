@@ -1,0 +1,96 @@
+/**
+ * =============================================================================
+ * PLAYLIST GRID STYLES
+ * =============================================================================
+ * 
+ * DESIGN NOTES:
+ * 
+ * GRID LAYOUT:
+ * - CSS Grid with auto-fit and minmax
+ * - Minimum card width: 280px
+ * - Maximum: 1fr for flexible sizing
+ * - Consistent 24px gap between cards
+ * 
+ * EMPTY STATE:
+ * - Centered content with icon
+ * - Helpful message and suggestion
+ * - Subtle background differentiation
+ */
+
+.playlist-grid {
+  margin-bottom: 48px;
+}
+
+.playlist-grid__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.playlist-grid__title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.playlist-grid__count {
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* ============ GRID CONTAINER ============ */
+
+.playlist-grid__container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+/* ============ EMPTY STATE ============ */
+
+.playlist-grid__empty {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 32px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 20px;
+  border: 1px dashed rgba(255, 255, 255, 0.15);
+  text-align: center;
+}
+
+.playlist-grid__empty-icon {
+  font-size: 3rem;
+  margin-bottom: 16px;
+  opacity: 0.5;
+}
+
+.playlist-grid__empty-text {
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 8px;
+}
+
+.playlist-grid__empty-hint {
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* ============ RESPONSIVE ============ */
+
+@media (max-width: 640px) {
+  .playlist-grid__container {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .playlist-grid__header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}

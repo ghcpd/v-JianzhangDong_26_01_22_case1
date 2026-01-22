@@ -1,0 +1,214 @@
+/**
+ * =============================================================================
+ * FILTER PANEL STYLES
+ * =============================================================================
+ * 
+ * DESIGN NOTES:
+ * 
+ * COLLAPSIBLE ANIMATION:
+ * - Height transition with overflow hidden
+ * - Chevron rotation indicates state
+ * 
+ * PILL BUTTONS:
+ * - Consistent sizing for touch targets
+ * - Active state uses gradient background
+ * - Smooth color/background transitions
+ * 
+ * SLIDER:
+ * - Custom styled range input
+ * - Gradient fill track
+ * - Large thumb for easy interaction
+ */
+
+.filter-panel {
+  margin-bottom: 32px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ============ TOGGLE BUTTON ============ */
+
+.filter-panel__toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  font-size: 1rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.8);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.filter-panel__toggle:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.filter-panel__toggle-icon {
+  font-size: 1.25rem;
+}
+
+.filter-panel__toggle-text {
+  flex: 1;
+  text-align: left;
+}
+
+.filter-panel__chevron {
+  font-size: 0.75rem;
+  transition: transform 0.3s ease;
+}
+
+.filter-panel__chevron--open {
+  transform: rotate(180deg);
+}
+
+/* ============ CONTENT AREA ============ */
+
+.filter-panel__content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease, padding 0.3s ease;
+}
+
+.filter-panel__content--open {
+  max-height: 400px;
+  padding: 0 20px 20px;
+}
+
+/* ============ FILTER GROUPS ============ */
+
+.filter-panel__group {
+  margin-bottom: 20px;
+}
+
+.filter-panel__group:last-child {
+  margin-bottom: 0;
+}
+
+.filter-panel__label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 12px;
+}
+
+.filter-panel__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ============ PILL BUTTONS ============ */
+
+.filter-panel__pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 18px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-panel__pill:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.filter-panel__pill--active {
+  color: #ffffff;
+  background: linear-gradient(135deg, #8b5cf6, #6366f1);
+  border-color: transparent;
+}
+
+.filter-panel__pill--active:hover {
+  background: linear-gradient(135deg, #a78bfa, #818cf8);
+}
+
+/* ============ RANGE SLIDER ============ */
+
+.filter-panel__slider-wrapper {
+  position: relative;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+  overflow: visible;
+}
+
+.filter-panel__slider-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: linear-gradient(90deg, #8b5cf6, #ec4899);
+  border-radius: 3px;
+  pointer-events: none;
+  transition: width 0.1s ease;
+}
+
+.filter-panel__slider {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 24px;
+  transform: translateY(-50%);
+  background: transparent;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.filter-panel__slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  background: #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.filter-panel__slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+.filter-panel__slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  background: #ffffff;
+  border: none;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+}
+
+/* ============ RESPONSIVE ============ */
+
+@media (max-width: 640px) {
+  .filter-panel__content--open {
+    max-height: 500px;
+  }
+
+  .filter-panel__options {
+    gap: 8px;
+  }
+
+  .filter-panel__pill {
+    padding: 8px 14px;
+    font-size: 0.8125rem;
+  }
+}

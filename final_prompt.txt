@@ -1,0 +1,266 @@
+You are a senior frontend engineer. Generate a complete, production-ready UI Case sample for a Music Discovery & Mood-based Playlist Explorer application in a single interaction. All components must be fully implemented and immediately runnable.
+
+## Role & Objective
+
+Build a complete React.js + TypeScript web application that allows users to explore music playlists based on mood or activity, preview tracks, save favorites, and visually discover new music through a vibrant, immersive interface.
+
+## Functional Requirements
+
+Implement all 5 features completely in this single interaction:
+
+### 1. Browse Mood-based Playlists
+- Display playlists categorized by mood or activity (Relax, Focus, Workout, Party, etc.)
+- Each mood category must have distinct colors and visual artwork
+- Implement at least 8 different mood categories with unique gradients
+
+### 2. Playlist Detail View
+- Users can click a playlist to open a detailed modal view
+- Display complete track list with all track metadata
+- Show playlist description and total duration
+- Apply prominent visual theming specific to each playlist's mood
+- Include close/back functionality
+
+### 3. Track Preview & Favorites
+- Implement functional track preview (simulated audio playback is acceptable)
+- Users can mark individual tracks as favorites
+- Users can mark entire playlists as favorites
+- Persist favorite state during the session
+- Visual indicators for favorited items
+
+### 4. Search & Filters
+- Full-text search functionality for playlists and tracks by keyword
+- Filter playlists by mood categories
+- Filter by tempo (slow, medium, fast)
+- Filter by popularity
+- Sort options (popularity, duration, name)
+- Real-time filtering without page reload
+
+### 5. Discovery Highlights
+- Prominent hero section on home screen
+- Display curated playlist recommendations
+- Show trending moods with visual emphasis
+- Feature visually highlighted playlists with large cards
+- Implement at least 3-5 featured playlists
+
+## Technical Requirements
+
+### Technology Stack
+- **Framework**: React.js 18+ with TypeScript
+- **Build Tool**: Create React App or Vite
+- **Styling**: CSS modules or plain CSS (no external CSS frameworks required)
+- **State Management**: React hooks (useState, useEffect, useContext)
+
+### Visual Design Specifications
+
+#### Color System
+- **Vibrant and expressive** overall tone
+- Strong accent colors for each mood category
+- Gradient backgrounds throughout the application
+- Define distinct color palettes for each mood:
+  - Relax: Cool blues/purples
+  - Focus: Greens/teals
+  - Workout: Energetic oranges/reds
+  - Party: Bold magentas/purples
+  - (And 4+ additional moods with unique palettes)
+
+#### Layout & Components
+- **Large cards** for playlist display (minimum 250px width)
+- **Cover images** for each playlist (use placeholder images or gradient backgrounds)
+- **Smooth transitions** on hover and interactions (0.3s duration)
+- **Responsive grid layout** that adapts to screen sizes
+- **Typography scale**:
+  - Headings: 32px, 24px, 20px
+  - Body: 16px
+  - Small text: 14px
+- **Spacing rhythm**: Use 8px base unit (8px, 16px, 24px, 32px, 48px)
+
+#### Animations & Transitions
+- Card hover effects with scale transform (1.05x)
+- Smooth color transitions on mood selection
+- Fade-in animations for modal overlays
+- Loading states with visual feedback
+
+### Code Quality
+- **Clean code** with intuitive variable and function names
+- **Complete inline comments** explaining:
+  - Color system rationale
+  - Typography scale choices
+  - Spacing rhythm implementation
+  - Card layout logic
+  - Animation/transition decisions
+- **TypeScript interfaces** for all data structures
+- **Component documentation** with prop descriptions
+
+### Project Structure
+```
+project-root/
+├── public/
+│   ├── index.html
+│   └── manifest.json
+├── src/
+│   ├── components/
+│   │   ├── Header/
+│   │   ├── MoodSelector/
+│   │   ├── PlaylistCard/
+│   │   ├── PlaylistGrid/
+│   │   ├── PlaylistDetail/
+│   │   ├── FilterPanel/
+│   │   ├── FeaturedSection/
+│   │   ├── TrackItem/
+│   │   └── AudioPlayer/
+│   ├── data/
+│   │   ├── mockData.ts
+│   │   └── moodThemes.ts
+│   ├── types/
+│   │   └── index.ts
+│   ├── App.tsx
+│   ├── App.css
+│   └── index.tsx
+├── package.json
+├── tsconfig.json
+├── start.bat
+└── README.md
+```
+
+## Mock Data Requirements
+
+Generate comprehensive mock data including:
+- **Minimum 16 playlists** across 8 mood categories
+- Each playlist must contain:
+  - Unique ID
+  - Name
+  - Mood category
+  - Description (2-3 sentences)
+  - Cover image URL or gradient
+  - 8-12 tracks per playlist
+- Each track must contain:
+  - Track ID
+  - Title
+  - Artist name
+  - Duration (in seconds)
+  - Preview URL (can be placeholder)
+  - Tempo category (slow/medium/fast)
+  - Popularity score (1-100)
+
+## Startup Script Requirements
+
+Create a `start.bat` file for Windows that:
+1. Checks if `node_modules` exists
+2. Runs `npm install` only if dependencies are missing
+3. Starts the development server on **port 3002** (use `PORT=3002` environment variable or package.json configuration)
+4. Automatically opens the default browser to `http://localhost:3002`
+5. Provides clear console output at each step
+6. Handles errors gracefully with informative messages
+
+Example structure:
+```batch
+@echo off
+echo Starting Music Discovery App...
+
+if not exist "node_modules" (
+    echo Installing dependencies...
+    call npm install
+)
+
+echo Starting development server on port 3002...
+set PORT=3002
+start http://localhost:3002
+npm start
+
+pause
+```
+
+## Documentation Requirements
+
+Create a comprehensive `README.md` containing:
+
+### 1. Project Overview
+- Brief description of the Music Discovery & Mood-based Playlist Explorer
+- Real-world use case explanation
+- Technology stack summary
+
+### 2. Features List
+- Detailed explanation of all 5 features
+- How each feature is implemented technically
+- Key components involved in each feature
+
+### 3. Installation & Running
+- Prerequisites (Node.js version requirement)
+- Step-by-step instructions to run `start.bat`
+- Manual startup alternative using npm commands
+- Port configuration (default: 3002)
+- Troubleshooting common issues
+
+### 4. Project Structure
+- Directory tree with explanations
+- Purpose of each major folder and file
+- Component architecture overview
+
+### 5. Design System Documentation
+- Color palette definitions for each mood
+- Typography scale and usage
+- Spacing system (8px rhythm)
+- Animation timing and easing functions
+
+### 6. Development Notes
+- How to add new mood categories
+- How to extend mock data
+- Component API documentation
+
+## Output Specification
+
+Deliver a complete, working application with:
+
+1. **All source files** properly structured and commented
+2. **Valid package.json** with all required dependencies:
+   - react (^18.0.0)
+   - react-dom (^18.0.0)
+   - typescript (^5.0.0)
+   - @types/react
+   - @types/react-dom
+   - react-scripts or vite
+3. **Valid tsconfig.json** with strict mode enabled
+4. **Functional start.bat** that works on Windows without manual intervention
+5. **Complete README.md** with all sections specified above
+6. **Working application** that runs on port 3002 and displays all features
+
+## Constraints & Preferences
+
+- **No external UI libraries**: Do not use Material-UI, Ant Design, Bootstrap, or Tailwind CSS
+- **No backend required**: Use only mock data and client-side state
+- **No authentication**: Skip login/signup features
+- **Browser compatibility**: Target modern browsers (Chrome, Firefox, Safari, Edge)
+- **Performance**: Optimize for smooth animations (60fps)
+- **Accessibility**: Include basic ARIA labels for interactive elements
+- **Responsive breakpoints**:
+  - Mobile: 320px - 768px
+  - Tablet: 768px - 1024px
+  - Desktop: 1024px+
+
+## Quality Assurance
+
+Before completing, verify:
+1. ✓ All 5 features are fully functional
+2. ✓ Application starts successfully via start.bat on port 3002
+3. ✓ No TypeScript compilation errors
+4. ✓ All components render without console errors
+5. ✓ Mock data is comprehensive and realistic
+6. ✓ Visual design matches specifications (vibrant, colorful, gradient backgrounds)
+7. ✓ Transitions and animations work smoothly
+8. ✓ Search and filter functions return correct results
+9. ✓ Favorite functionality persists during session
+10. ✓ README documentation is complete and accurate
+11. ✓ Code includes detailed comments explaining design decisions
+12. ✓ Project structure matches specification
+
+## Critical Implementation Notes
+
+- Configure the development server to run on **port 3002** specifically (not 3000 or 3001)
+- Include PORT environment variable handling in both package.json and start.bat
+- Generate all files with complete implementations—no placeholders or TODO comments
+- Ensure the application is immediately runnable after executing start.bat
+- Use descriptive console.log statements during app initialization for debugging
+- Implement proper error boundaries for React components
+- Include loading states for async operations (even if simulated)
+
+Generate all files completely and ensure the application is production-ready and fully functional in this single interaction.
